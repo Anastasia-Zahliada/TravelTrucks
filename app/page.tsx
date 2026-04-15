@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -10,9 +11,9 @@ export default function Home() {
           <p className={styles.description}>
             You can find everything you want in our catalog
           </p>
-          <a className="primary-button" href="/catalog">
+          <Link className="primary-button" href="/catalog">
             View Now
-          </a>
+          </Link>
         </div>
       </section>
     </main>

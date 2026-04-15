@@ -6,6 +6,8 @@ import styles from "./site-header.module.css";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const isHomePage = pathname === "/";
+  const isCatalogPage = pathname.startsWith("/catalog");
 
   return (
     <header className={styles.header}>
@@ -18,9 +20,7 @@ export function SiteHeader() {
           <ul className={styles.navList}>
             <li>
               <Link
-                className={`${styles.navLink} ${
-                  pathname === "/" ? styles.active : ""
-                }`}
+                className={`${styles.navLink} ${isHomePage ? styles.active : ""}`}
                 href="/"
               >
                 Home
@@ -29,7 +29,7 @@ export function SiteHeader() {
             <li>
               <Link
                 className={`${styles.navLink} ${
-                  pathname.startsWith("/catalog") ? styles.active : ""
+                  isCatalogPage ? styles.active : ""
                 }`}
                 href="/catalog"
               >
