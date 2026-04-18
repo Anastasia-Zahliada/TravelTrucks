@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { BookingForm } from "@/components/camper-details/booking-form";
 import { Icon } from "@/components/ui/icon";
 import { getCamperById, getCamperReviews } from "@/lib/api";
 import styles from "./page.module.css";
@@ -87,7 +88,7 @@ export default async function CamperDetailsPage({
 
     return (
       <main className={styles.page}>
-        <section className={styles.layout}>
+        <section className={styles.topSection}>
           <div className={styles.leftColumn}>
             <section className={styles.galleryColumn}>
               <div className={styles.mainImageWrapper}>
@@ -123,43 +124,6 @@ export default async function CamperDetailsPage({
               </div>
             </section>
 
-            <section className={styles.reviewsSection}>
-              <h2 className={styles.sectionTitle}>Reviews</h2>
-              <ul className={styles.reviewsList}>
-                {reviews.map((review) => (
-                  <li className={styles.reviewCard} key={review.id}>
-                    <div className={styles.reviewHeader}>
-                      <div className={styles.reviewAvatar}>
-                        {review.reviewer_name.slice(0, 1)}
-                      </div>
-                      <div>
-                        <p className={styles.reviewerName}>{review.reviewer_name}</p>
-                        <div className={styles.reviewStars}>
-                          {Array.from({ length: 5 }, (_, index) => (
-                            <Icon
-                              name={
-                                index < review.reviewer_rating
-                                  ? "star-filled"
-                                  : "star-outline"
-                              }
-                              className={
-                                index < review.reviewer_rating
-                                  ? styles.reviewStarActive
-                                  : styles.reviewStar
-                              }
-                              key={`${review.id}-${index}`}
-                              width={15}
-                              height={14}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                    <p className={styles.reviewComment}>{review.comment}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
           </div>
 
           <div className={styles.sideColumn}>
@@ -230,6 +194,48 @@ export default async function CamperDetailsPage({
               </dl>
             </section>
           </div>
+        </section>
+
+        <section className={styles.bottomSection}>
+          <section className={styles.reviewsSection}>
+            <h2 className={styles.sectionTitle}>Reviews</h2>
+            <ul className={styles.reviewsList}>
+              {reviews.map((review) => (
+                <li className={styles.reviewCard} key={review.id}>
+                  <div className={styles.reviewHeader}>
+                    <div className={styles.reviewAvatar}>
+                      {review.reviewer_name.slice(0, 1)}
+                    </div>
+                    <div>
+                      <p className={styles.reviewerName}>{review.reviewer_name}</p>
+                      <div className={styles.reviewStars}>
+                        {Array.from({ length: 5 }, (_, index) => (
+                          <Icon
+                            name={
+                              index < review.reviewer_rating
+                                ? "star-filled"
+                                : "star-outline"
+                            }
+                            className={
+                              index < review.reviewer_rating
+                                ? styles.reviewStarActive
+                                : styles.reviewStar
+                            }
+                            key={`${review.id}-${index}`}
+                            width={15}
+                            height={14}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <p className={styles.reviewComment}>{review.comment}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <BookingForm camperId={camperId} />
         </section>
       </main>
     );

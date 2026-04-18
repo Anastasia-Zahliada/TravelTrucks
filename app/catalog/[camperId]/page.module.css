@@ -5,17 +5,22 @@
   padding: 56px 0 92px;
 }
 
-.layout {
+.topSection {
   display: grid;
   grid-template-columns: 644px 644px;
   gap: 24px;
   align-items: start;
 }
 
+.bottomSection {
+  display: grid;
+  grid-template-columns: 623px 641px;
+  gap: 48px;
+  align-items: start;
+  margin-top: 72px;
+}
+
 .leftColumn {
-  display: flex;
-  flex-direction: column;
-  gap: 88px;
   width: 638px;
 }
 
@@ -213,7 +218,7 @@
   width: 623px;
   min-height: 180px;
   padding: 16px;
-  border-radius: 24px;
+  border-radius: 16px;
   background: var(--color-inputs);
 }
 
