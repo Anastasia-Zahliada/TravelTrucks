@@ -73,3 +73,18 @@ export type CamperFilters = {
   engine: CamperEngine | "";
   transmission: CamperTransmission | "";
 };
+
+export type CamperFiltersResponse = {
+  forms: CamperForm[];
+  transmissions: CamperTransmission[];
+  engines: CamperEngine[];
+};
+
+export type BookingRequestPayload = {
+  name: string;
+  email: string;
+};
+
+export type BookingRequestResponse = {
+  message: string;
+};

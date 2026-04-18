@@ -1,6 +1,10 @@
 .header {
-  background: var(--color-inputs);
+  background: var(--color-surface);
   border-bottom: 1px solid var(--color-inputs);
+}
+
+.catalogHeader {
+  background: #f7f7f7;
 }
 
 .inner {
@@ -12,10 +16,18 @@
 
 .logo {
   justify-self: start;
-  font-size: 24px;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
+}
+
+.logoAccent {
+  color: #475467;
 }
 
 .navList {

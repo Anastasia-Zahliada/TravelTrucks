@@ -4,14 +4,14 @@
   --color-text-light: #6c717b;
   --color-accent: #829b91;
   --color-accent-dark: #6d7b75;
-  --color-background: #f7f7f7;
+  --color-background: #ffffff;
   --color-surface: #ffffff;
-  --color-inputs: #f2f4f7;
+  --color-inputs: #f7f7f7;
   --color-badges: #f2f4f7;
-  --color-surface-muted: #f2f4f7;
+  --color-surface-muted: #f7f7f7;
   --color-border: #dadde1;
+  --color-divider: #dadde1;
   --color-star: #ffc531;
-  --shadow-soft: 0 4px 18px rgba(16, 24, 40, 0.06);
 }
 
 html {
@@ -29,7 +29,6 @@ body {
   min-height: 100%;
   color: var(--color-text);
   background: var(--color-background);
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -77,10 +76,13 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 166px;
+  min-width: 173px;
   min-height: 56px;
-  padding: 16px 24px;
+  padding: 16px 32px;
   border-radius: 200px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
   color: var(--color-surface);
   background: var(--color-accent);
   transition: background-color 0.2s ease;
@@ -96,12 +98,24 @@ main {
   align-items: center;
   justify-content: center;
   min-width: 145px;
-  min-height: 48px;
-  padding: 12px 24px;
+  min-height: 56px;
+  padding: 16px 32px;
   border: 1px solid var(--color-border);
   border-radius: 200px;
   color: var(--color-text);
   background: var(--color-surface);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.secondary-button:hover,
+.secondary-button:focus-visible {
+  border-color: var(--color-text-light);
+  color: var(--color-text);
 }
 
 .visually-hidden {

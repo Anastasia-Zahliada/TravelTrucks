@@ -1,7 +1,10 @@
 import { CAMPERS_PER_PAGE, DEFAULT_API_BASE_URL } from "@/lib/constants";
 import type {
+  BookingRequestPayload,
+  BookingRequestResponse,
   Camper,
   CamperFilters,
+  CamperFiltersResponse,
   CamperReview,
   CampersResponse,
 } from "@/types/campers";
@@ -82,6 +85,40 @@ export async function getCamperReviews(
 
   if (!response.ok) {
     throw new Error("Failed to load camper reviews.");
+  }
+
+  return response.json();
+}
+
+export async function getCamperFilters(): Promise<CamperFiltersResponse> {
+  const response = await fetch(`${API_BASE_URL}/campers/filters`, {
+    cache: "force-cache",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to load camper filters.");
+  }
+
+  return response.json();
+}
+
+export async function createBookingRequest(
+  camperId: string,
+  payload: BookingRequestPayload,
+): Promise<BookingRequestResponse> {
+  const response = await fetch(
+    `${API_BASE_URL}/campers/${camperId}/booking-requests`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to create booking request.");
   }
 
   return response.json();

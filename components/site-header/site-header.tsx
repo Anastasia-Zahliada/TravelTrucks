@@ -10,10 +10,12 @@ export function SiteHeader() {
   const isCatalogPage = pathname.startsWith("/catalog");
 
   return (
-    <header className={styles.header}>
+    <header
+      className={`${styles.header} ${isCatalogPage ? styles.catalogHeader : ""}`}
+    >
       <div className={`container ${styles.inner}`}>
         <Link className={styles.logo} href="/">
-          TravelTrucks
+          Travel<span className={styles.logoAccent}>Trucks</span>
         </Link>
 
         <nav aria-label="Main navigation">
