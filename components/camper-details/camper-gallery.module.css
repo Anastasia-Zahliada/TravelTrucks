@@ -1,0 +1,88 @@
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 638px;
+}
+
+.mainSlider {
+  width: 638px;
+  border-radius: 17px;
+}
+
+.mainSlider :global(.swiper-button-prev),
+.mainSlider :global(.swiper-button-next) {
+  width: 24px;
+  height: 24px;
+  color: var(--color-surface);
+  background: transparent;
+}
+
+.mainSlider :global(.swiper-button-prev::after),
+.mainSlider :global(.swiper-button-next::after) {
+  font-size: 24px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(16, 24, 40, 0.28);
+}
+
+.mainSlider :global(.swiper-button-prev) {
+  left: 16px;
+}
+
+.mainSlider :global(.swiper-button-next) {
+  right: 16px;
+}
+
+.mainSlider :global(.swiper-button-prev:hover),
+.mainSlider :global(.swiper-button-next:hover) {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.mainSlide {
+  overflow: hidden;
+  border-radius: 17px;
+}
+
+.mainImage {
+  width: 638px;
+  height: 505px;
+  object-fit: cover;
+}
+
+.thumbsSlider {
+  width: 638px;
+}
+
+.thumbSlide {
+  position: relative;
+  overflow: hidden;
+  width: 153.5px;
+  height: 144px;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.thumbSlide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 24, 40, 0);
+  transition: background-color 0.2s ease;
+  pointer-events: none;
+}
+
+.thumbImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbsSlider :global(.swiper-slide-thumb-active) {
+  border-color: var(--color-accent);
+}
+
+.thumbsSlider :global(.swiper-slide-thumb-active)::after {
+  background: rgba(16, 24, 40, 0.28);
+}

@@ -1,11 +1,16 @@
 "use client";
 
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { getCampers } from "@/lib/api";
+import { getCamperFilters, getCampers } from "@/lib/api";
 import { Icon } from "@/components/ui/icon";
 import { CAMPERS_PER_PAGE } from "@/lib/constants";
-import type { CamperEngine, CamperFilters, CamperForm } from "@/types/campers";
+import type {
+  CamperEngine,
+  CamperFilters,
+  CamperForm,
+  CamperTransmission,
+} from "@/types/campers";
 import { CamperCard } from "./camper-card";
 import styles from "./catalog-page.module.css";
 
@@ -30,21 +35,49 @@ const engineOptions: Array<{ label: string; value: CamperEngine }> = [
   { label: "Electric", value: "electric" },
 ];
 
-const transmissionOptions = [
+const transmissionOptions: Array<{
+  label: string;
+  value: CamperTransmission;
+}> = [
   { label: "Automatic", value: "automatic" },
   { label: "Manual", value: "manual" },
-] as const;
+];
+
+function formatFormLabel(form: CamperForm) {
+  if (form === "panel_van") return "Panel Van";
+  if (form === "integrated") return "Integrated";
+  if (form === "semi_integrated") return "Semi Integrated";
+
+  return "Alcove";
+}
+
+function formatEngineLabel(engine: CamperEngine) {
+  return engine.charAt(0).toUpperCase() + engine.slice(1);
+}
+
+function formatTransmissionLabel(transmission: CamperTransmission) {
+  if (transmission === "automatic") return "Automatic";
+
+  return "Manual";
+}
 
 export function CatalogPage() {
   const [draftFilters, setDraftFilters] = useState<CamperFilters>(initialFilters);
   const [appliedFilters, setAppliedFilters] =
     useState<CamperFilters>(initialFilters);
 
+  const { data: availableFilters } = useQuery({
+    queryKey: ["camper-filters"],
+    queryFn: getCamperFilters,
+    staleTime: Infinity,
+  });
+
   const {
     data,
     error,
     fetchNextPage,
     hasNextPage,
+    isFetching,
     isFetchingNextPage,
     isLoading,
   } = useInfiniteQuery({
@@ -68,6 +101,40 @@ export function CatalogPage() {
     },
   });
 
+  const camperFormOptions = useMemo(
+    () =>
+      (availableFilters?.forms ?? formOptions.map((option) => option.value)).map(
+        (value) => ({
+          value,
+          label: formatFormLabel(value),
+        }),
+      ),
+    [availableFilters],
+  );
+
+  const camperEngineOptions = useMemo(
+    () =>
+      (availableFilters?.engines ?? engineOptions.map((option) => option.value)).map(
+        (value) => ({
+          value,
+          label: formatEngineLabel(value),
+        }),
+      ),
+    [availableFilters],
+  );
+
+  const camperTransmissionOptions = useMemo(
+    () =>
+      (
+        availableFilters?.transmissions ??
+        transmissionOptions.map((option) => option.value)
+      ).map((value) => ({
+        value,
+        label: formatTransmissionLabel(value),
+      })),
+    [availableFilters],
+  );
+
   const campers = useMemo(
     () => data?.pages.flatMap((page) => page.campers) ?? [],
     [data],
@@ -86,7 +153,12 @@ export function CatalogPage() {
   };
 
   const handleSearch = () => {
-    setAppliedFilters(draftFilters);
+    setAppliedFilters({
+      location: draftFilters.location.trim(),
+      form: draftFilters.form,
+      engine: draftFilters.engine,
+      transmission: draftFilters.transmission,
+    });
   };
 
   const handleClear = () => {
@@ -128,7 +200,7 @@ export function CatalogPage() {
             <fieldset className={styles.fieldset}>
               <legend className={styles.legend}>Camper form</legend>
               <div className={styles.optionsList}>
-                {formOptions.map((option) => (
+                {camperFormOptions.map((option) => (
                   <label className={styles.optionItem} key={option.value}>
                     <input
                       className={styles.radio}
@@ -146,7 +218,7 @@ export function CatalogPage() {
             <fieldset className={styles.fieldset}>
               <legend className={styles.legend}>Engine</legend>
               <div className={styles.optionsList}>
-                {engineOptions.map((option) => (
+                {camperEngineOptions.map((option) => (
                   <label className={styles.optionItem} key={option.value}>
                     <input
                       className={styles.radio}
@@ -164,7 +236,7 @@ export function CatalogPage() {
             <fieldset className={styles.fieldset}>
               <legend className={styles.legend}>Transmission</legend>
               <div className={styles.optionsList}>
-                {transmissionOptions.map((option) => (
+                {camperTransmissionOptions.map((option) => (
                   <label className={styles.optionItem} key={option.value}>
                     <input
                       className={styles.radio}
@@ -186,13 +258,15 @@ export function CatalogPage() {
             className={`primary-button ${styles.searchButton}`}
             type="button"
             onClick={handleSearch}
+            disabled={isFetching && !isFetchingNextPage}
           >
-            Search
+            {isFetching && !isFetchingNextPage ? "Searching..." : "Search"}
           </button>
           <button
             className={`secondary-button ${styles.clearButton}`}
             type="button"
             onClick={handleClear}
+            disabled={isFetching && !isFetchingNextPage}
           >
             <Icon name="close" width={12} height={12} className={styles.clearIcon} />
             Clear filters

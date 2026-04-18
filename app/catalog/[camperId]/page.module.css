@@ -12,22 +12,19 @@
   align-items: start;
 }
 
+.reviewsWrapper {
+  margin-top: 72px;
+}
+
 .bottomSection {
   display: grid;
   grid-template-columns: 623px 641px;
   gap: 48px;
   align-items: start;
-  margin-top: 72px;
 }
 
 .leftColumn {
   width: 638px;
-}
-
-.galleryColumn {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
 }
 
 .sideColumn {
@@ -38,41 +35,6 @@
   height: 680px;
 }
 
-.mainImageWrapper {
-  overflow: hidden;
-  width: 638px;
-  border-radius: 17px;
-}
-
-.mainImage {
-  width: 638px;
-  height: 505px;
-  object-fit: cover;
-}
-
-.thumbs {
-  display: flex;
-  gap: 8px;
-  width: 638px;
-}
-
-.thumbWrapper {
-  width: 153.5px;
-  height: 144px;
-  overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: 17px;
-}
-
-.thumbActive {
-  border-color: var(--color-accent);
-}
-
-.thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 
 .infoCard,
 .detailsCard {
@@ -197,11 +159,11 @@
 .reviewsSection {
   display: flex;
   flex-direction: column;
-  gap: 24px;
   width: 623px;
 }
 
 .sectionTitle {
+  margin-bottom: 24px;
   font-size: 24px;
   font-weight: 600;
   line-height: 1.33;
